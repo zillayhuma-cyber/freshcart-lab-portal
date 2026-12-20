@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h1>Welcome, {{ session.get('username') }}</h1>
+  <p>You are signed in with the <strong>{{ session.get('role') }}</strong> role.</p>
+  <div class="cards">
+    <a class="card" href="{{ url_for('orders') }}"><h2>Orders</h2><p>View sample grocery orders.</p></a>
+    {% if session.get('role') in ['admin', 'manager'] %}
+    <a class="card" href="{{ url_for('staff') }}"><h2>Staff</h2><p>View sample staff records.</p></a>
+    {% endif %}
+  </div>
+  <p class="note">Access is controlled on the server, not only by hiding navigation links.</p>
+</section>
+{% endblock %}

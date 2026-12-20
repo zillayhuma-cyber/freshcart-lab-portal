@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h1>Staff list</h1>
+  <p>Generated sample staff records only.</p>
+  <table><thead><tr><th>ID</th><th>Name</th><th>Job title</th><th>Department</th></tr></thead>
+  <tbody>{% for person in staff %}
+    <tr><td>{{ person.id }}</td><td>{{ person.name }}</td><td>{{ person.job_title }}</td><td>{{ person.department }}</td></tr>
+  {% else %}<tr><td colspan="4">No staff records.</td></tr>{% endfor %}</tbody></table>
+  {% if session.get('role') == 'admin' %}
+  <h2>Add sample staff member</h2>
+  <form method="post" action="{{ url_for('add_staff') }}" class="form-grid">
+    <label>Name<input name="name" required></label>
+    <label>Job title<input name="job_title" required></label>
+    <label>Department<input name="department" required></label>
+    <button type="submit">Add staff</button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

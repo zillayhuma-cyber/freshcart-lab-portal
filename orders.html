@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h1>Order list</h1>
+  <p>Generated sample grocery orders only.</p>
+  <table><thead><tr><th>ID</th><th>Item</th><th>Quantity</th><th>Status</th>{% if session.get('role') in ['admin','manager'] %}<th>Update</th>{% endif %}</tr></thead>
+  <tbody>{% for order in orders %}
+    <tr>
+      <td>{{ order.id }}</td><td>{{ order.item }}</td><td>{{ order.quantity }}</td><td>{{ order.status }}</td>
+      {% if session.get('role') in ['admin','manager'] %}
+      <td><form method="post" action="{{ url_for('update_order', order_id=order.id) }}" class="inline">
+        <select name="status"><option>Pending</option><option>Processing</option><option>Completed</option></select>
+        <button class="small" type="submit">Save</button>
+      </form></td>
+      {% endif %}
+    </tr>
+  {% else %}<tr><td colspan="5">No orders found.</td></tr>{% endfor %}</tbody></table>
+</section>
+{% endblock %}
